@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingoma z'iwacu — Vereins-Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="eyebrow">Vereins-Dashboard</div>
+    <h1>Ingoma z'iwacu</h1>
+    <p>Bitte Vorstands-Passwort eingeben.</p>
+    <input type="password" id="login-key" placeholder="Passwort">
+    <button class="btn" onclick="login()">Anmelden</button>
+    <div id="login-error" class="login-error"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="eyebrow">Vereins-Dashboard</div>
+    <h1>Ingoma z'iwacu</h1>
+    <p>Zentrale Anlaufstelle für Gründung, Mitglieder, Finanzen, Aufgaben und Social Media.</p>
+  </header>
+  <div class="imigongo-strip"></div>
+
+  <div class="layout">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="checkliste"><span class="dot"></span>Gründung</button>
+      <button class="tab-btn" data-tab="mitglieder"><span class="dot"></span>Mitglieder</button>
+      <button class="tab-btn" data-tab="finanzen"><span class="dot"></span>Finanzen</button>
+      <button class="tab-btn" data-tab="aufgaben"><span class="dot"></span>Aufgaben</button>
+      <button class="tab-btn" data-tab="social"><span class="dot"></span>Social Media</button>
+      <button class="tab-btn logout" onclick="logout()"><span class="dot"></span>Abmelden</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="panel-checkliste">
+        <div class="panel-head">
+          <div>
+            <h2>Gründungscheckliste</h2>
+            <div class="sub">Die wichtigsten bürokratischen Schritte, bis euer Verein als e.V. eingetragen und aktiv ist.</div>
+          </div>
+          <div class="progress-pill" id="checklist-progress">0 / 0 erledigt</div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="checklist-input" placeholder="Eigenen Schritt hinzufügen...">
+          <button class="btn" onclick="addChecklistItem()">Hinzufügen</button>
+        </div>
+        <div class="checklist-wrap" id="checklist-list"><div class="loading-msg">Lädt...</div></div>
+      </section>
+
+      <section class="panel" id="panel-mitglieder">
+        <div class="panel-head">
+          <div>
+            <h2>Mitglieder</h2>
+            <div class="sub">Für die Gründung braucht ihr mindestens 7 Gründungsmitglieder.</div>
+          </div>
+          <div class="progress-pill" id="mitglieder-count">0 Mitglieder</div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="m-name" placeholder="Name">
+          <input type="text" id="m-rolle" placeholder="Rolle (z.B. Vorsitz)">
+          <input type="text" id="m-email" placeholder="E-Mail">
+          <input type="date" id="m-datum">
+          <button class="btn" onclick="addMitglied()">Hinzufügen</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Rolle</th><th>E-Mail</th><th>Beigetreten</th><th></th></tr></thead>
+          <tbody id="mitglieder-list"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="panel-finanzen">
+        <div class="panel-head">
+          <div>
+            <h2>Finanzen</h2>
+            <div class="sub">Einnahmen und Ausgaben. Negative Beträge = Ausgabe.</div>
+          </div>
+          <div class="progress-pill" id="saldo-anzeige">Saldo: 0,00 €</div>
+        </div>
+        <div class="add-row">
+          <input type="date" id="f-datum">
+          <input type="text" id="f-beschreibung" placeholder="Beschreibung">
+          <input type="number" id="f-betrag" placeholder="Betrag in € (z.B. -25.50)" step="0.01">
+          <button class="btn" onclick="addFinanz()">Hinzufügen</button>
+        </div>
+        <table>
+          <thead><tr><th>Datum</th><th>Beschreibung</th><th>Betrag</th><th></th></tr></thead>
+          <tbody id="finanzen-list"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="panel-aufgaben">
+        <div class="panel-head">
+          <div><h2>Aufgaben</h2><div class="sub">Wer macht was, bis wann.</div></div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="a-aufgabe" placeholder="Aufgabe">
+          <input type="text" id="a-verantwortlich" placeholder="Verantwortlich">
+          <input type="date" id="a-faellig">
+          <select id="a-status">
+            <option value="offen">Offen</option>
+            <option value="arbeit">In Arbeit</option>
+            <option value="fertig">Erledigt</option>
+          </select>
+          <button class="btn" onclick="addAufgabe()">Hinzufügen</button>
+        </div>
+        <table>
+          <thead><tr><th>Aufgabe</th><th>Verantwortlich</th><th>Fällig</th><th>Status</th><th></th></tr></thead>
+          <tbody id="aufgaben-list"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="panel-social">
+        <div class="panel-head">
+          <div><h2>Social-Media-Plan</h2><div class="sub">Kanäle und geplante Inhalte an einem Ort.</div></div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="s-plattform" placeholder="Plattform (z.B. Instagram)">
+          <input type="text" id="s-inhalt" placeholder="Geplanter Inhalt">
+          <input type="date" id="s-datum">
+          <select id="s-status">
+            <option value="offen">Idee</option>
+            <option value="arbeit">In Arbeit</option>
+            <option value="fertig">Veröffentlicht</option>
+          </select>
+          <button class="btn" onclick="addSocial()">Hinzufügen</button>
+        </div>
+        <table>
+          <thead><tr><th>Plattform</th><th>Inhalt</th><th>Datum</th><th>Status</th><th></th></tr></thead>
+          <tbody id="social-list"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

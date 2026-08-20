@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hochzeit von [Delphin] & [Deborah]</title>
+    <title>Wedding for [Delphin] & [Deborah]</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
@@ -84,38 +84,45 @@
 
     <header class="hero">
         <h1>Delphin & Deborah</h1>
-        <p>21. Juli 2026</p>
+        <p>21. July 2026</p>
         
         <div class="countdown" id="countdown">
-            <div class="time-box"><span id="days">00</span><small>Tage</small></div>
-            <div class="time-box"><span id="hours">00</span><small>Std</small></div>
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
             <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
-            <div class="time-box"><span id="seconds">00</span><small>Sek</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Sec</small></div>
         </div>
 
-        <a href="#rsvp" class="btn-scroll">Wir freuen uns auf dich</a>
+        <a href="#rsvp" class="btn-scroll">We're excited to see you there!</a>
     </header>
 
     <div class="container">
-        
-        <section id="ablauf">
-            <h2>Der Ablauf</h2>
+      <section id="ablauf">
+            <h2>The Schedule</h2>
             <div class="timeline">
                 <div class="timeline-item">
-                    <div class="timeline-time">14:00 Uhr</div>
-                    <div class="timeline-desc"><strong>Die Trauung.</strong> Bitte seid pünktlich an der Location.</div>
+                    <div class="timeline-time">9:00 AM</div>
+                    <div class="timeline-desc"><strong>Traditional Family Ceremonies.</strong></div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-time">15:30 Uhr</div>
-                    <div class="timeline-desc"><strong>Sektempfang & Fotos.</strong> Zeit zum Anstoßen und für gemeinsame Erinnerungen.</div>
+                    <div class="timeline-time">11:30 AM</div>
+                    <div class="timeline-desc"><strong>Blessings from Parents and Elders.</strong></div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-time">18:00 Uhr</div>
-                    <div class="timeline-desc"><strong>Dinner & Reden.</strong> Lasst es euch schmecken.</div>
+                    <div class="timeline-time">12:40 PM</div>
+                    <div class="timeline-desc"><strong>Christian Wedding Ceremony.</strong></div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-time">21:00 Uhr</div>
-                    <div class="timeline-desc"><strong>Party Open End.</strong> Die Tanzfläche gehört uns!</div>
+                    <div class="timeline-time">2:00 PM</div>
+                    <div class="timeline-desc"><strong>Ceremony Led by a Pastor.</strong></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Reception</div>
+                    <div class="timeline-desc"><strong>Celebration.</strong> Hosted by the Master of Ceremonies (MC).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">10:00 PM</div>
+                    <div class="timeline-desc"><strong>End of the Celebration.</strong> Thank you for sharing this special day with us.</div>
                 </div>
             </div>
         </section>
@@ -124,69 +131,41 @@
             <h2>Location</h2>
             <div style="text-align: center;">
                 <p style="font-size: 1.1rem; margin-bottom: 20px;">
-                    <strong>Schloss Traumhaft</strong><br>
-                    Musterstraße 123<br>
-                    12345 Musterstadt
+                    <strong>Wedding venue</strong><br>
+                    Domaine de Béronsart<br>
+                    B-5340 Gesves, Belgium
                 </p>
-                <a href="https://maps.google.com" class="button-primary" target="_blank">Route in Google Maps öffnen</a>
+                <a href="https://maps.google.com" class="button-primary" target="_blank">Route in Google Maps Open</a>
             </div>
-        </section>
-
-        <section id="rsvp">
-            <h2>Bist du dabei?</h2>
-            <p style="text-align: center; margin-bottom: 30px; color: #666;">Bitte gib uns bis zum 01. Juni 2026 Bescheid.</p>
-            
-            <form action="https://formspree.io/f/DEINE_FORMSPREE_ID" method="POST">
-                <div class="input-group">
-                    <label>Vor- und Nachname (inkl. Begleitung)</label>
-                    <input type="text" name="Name" required placeholder="Z.B. Max Mustermann & Lisa Meier">
-                </div>
-                
-                <div class="input-group">
-                    <label>Nimmst du teil?</label>
-                    <select name="Teilnahme" required>
-                        <option value="" disabled selected>Bitte auswählen...</option>
-                        <option value="Ja, ich/wir bin/sind dabei!">Ja, ich/wir feiern mit!</option>
-                        <option value="Nein, leider klappt es nicht.">Nein, leider klappt es nicht.</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Essenswünsche / Allergien</label>
-                    <textarea name="Essen" rows="3" placeholder="Vegetarisch, Vegan, Nussallergie? Lass es uns wissen..."></textarea>
-                </div>
-                
-                <button type="submit" class="button-primary">Antwort senden</button>
-            </form>
-        </section>
-
+        </section>                                                                                                                                 
 
     </div>
 
-    <script>
-        // Hier das Hochzeitsdatum einstellen (Monat Tag, Jahr Uhrzeit)
-        const countDownDate = new Date("July 21, 2026 14:00:00").getTime();
+
+<script>
+        // Set the date we're counting down to (Month Day, Year Time)
+        const countDownDate = new Date("July 21, 2026 09:00:00").getTime();
 
         const x = setInterval(function() {
             const now = new Date().getTime();
             const distance = countDownDate - now;
 
-            // Zeitberechnung für Tage, Stunden, Minuten und Sekunden
+            // Time calculations for days, hours, minutes and seconds
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            // Werte ins HTML schreiben (mit führender Null, wenn < 10)
+            // Output the result in elements with id (adding a leading zero if < 10)
             document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
             document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
             document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
             document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
 
-            // Wenn der Countdown abgelaufen ist
+            // If the countdown is over, show a message
             if (distance < 0) {
                 clearInterval(x);
-                document.getElementById("countdown").innerHTML = "<div class='time-box'><span>Endlich ist es soweit!</span></div>";
+                document.getElementById("countdown").innerHTML = "<div class='time-box'><span>It's finally here!</span></div>";
             }
         }, 1000);
     </script>
@@ -195,47 +174,61 @@
 
 
 <section id="rsvp">
-            <h2>Bist du dabei?</h2>
+            <h2>Will You Join Us?</h2>
             
             <div style="background-color: #fdf5e6; border-left: 4px solid var(--gold); padding: 15px; margin-bottom: 25px; border-radius: 4px;">
                 <p style="text-align: center; margin: 0; color: #555; font-weight: 600;">
-                    Bitte trage dich bis spätestens <span style="color: #d9534f;">01. Juni 2026</span> ein.
+                    Please RSVP no later than <span style="color: #d9534f;">June 1st, 2026</span>.
                 </p>
             </div>
             
-            <form action="https://formspree.io/f/DEINE_FORMSPREE_ID" method="POST">
+            <form action="https://formspree.io/f/xgonvlag" method="POST">
                 
                 <div class="input-group">
-                    <label>Vor- und Nachname (Hauptgast)</label>
-                    <input type="text" name="Name" required placeholder="Z.B. Max Mustermann">
+                    <label>First and Last Name (Main Guest)</label>
+                    <input type="text" name="Name" required placeholder="e.g. John Doe">
                 </div>
                 
                 <div class="input-group">
-                    <label>Nimmst du teil?</label>
-                    <select name="Teilnahme" required>
-                        <option value="" disabled selected>Bitte auswählen...</option>
-                        <option value="Ja, ich/wir feiern mit!">Ja, ich/wir feiern mit!</option>
-                        <option value="Nein, leider klappt es nicht.">Nein, leider klappt es nicht.</option>
+                    <label>Will you attend?</label>
+                    <select name="Attendance" required>
+                        <option value="" disabled selected>Please choose...</option>
+                        <option value="Yes, I/we will gladly attend!">Yes, I/we will gladly attend!</option>
+                        <option value="No, unfortunately I/we cannot make it.">No, unfortunately I/we cannot make it.</option>
                     </select>
                 </div>
 
                 <div class="input-group">
-                    <label>Mit wie vielen Personen kommst du insgesamt?</label>
-                    <select name="Anzahl_Personen" required>
-                        <option value="0">Ich komme leider nicht</option>
-                        <option value="1" selected>Nur ich (1 Person)</option>
-                        <option value="2">Wir kommen zu zweit (2 Personen)</option>
-                        <option value="3">Wir kommen zu dritt (3 Personen)</option>
-                        <option value="4">Wir kommen zu viert (4 Personen)</option>
-                        <option value="5+">Mehr als 4 Personen (bitte in Notizen erwähnen)</option>
+                    <label>How many people are coming in total?</label>
+                    <select name="Total_Guests" required>
+                        <option value="0">I/We cannot attend</option>
+                        <option value="1" selected>Just me (1 person)</option>
+                        <option value="2">Two of us (2 people)</option>
+                        <option value="3">Three of us (3 people)</option>
+                        <option value="4">Four of us (4 people)</option>
+                        <option value="5+">More than 4 people (please mention in notes)</option>
                     </select>
                 </div>
-
-                <div class="input-group">
-                    <label>Essenswünsche / Allergien / Notizen</label>
-                    <textarea name="Essen_Notizen" rows="3" placeholder="Vegetarisch, Vegan, Nussallergie? Oder Namen der Begleitpersonen? Lass es uns wissen..."></textarea>
-                </div>
-                
-                <button type="submit" class="button-primary">Eintragen & Absenden</button>
+            
+                <button type="submit" class="button-primary">Submit</button>
             </form>
+        </section>
+
+        <section id="kontakt">
+            <h2>Contact</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 25px;">
+                For inquiries or further information, kindly contact:
+            </p>
+            
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <div style="background: #fcfbf9; border: 1px solid var(--gold); padding: 15px; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                    <span style="display: block; font-size: 0.9rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Mr. Jules</span>
+                    <a href="tel:+15015049617" style="color: var(--gold); text-decoration: none; font-size: 1.2rem; font-family: 'Playfair Display', serif; font-weight: 600;">+1 (501) 504-9617</a>
+                </div>
+                
+                <div style="background: #fcfbf9; border: 1px solid var(--gold); padding: 15px; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                    <span style="display: block; font-size: 0.9rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Mr. Arnauld</span>
+                    <a href="tel:+491748115322" style="color: var(--gold); text-decoration: none; font-size: 1.2rem; font-family: 'Playfair Display', serif; font-weight: 600;">+49 174 8115322</a>
+                </div>
+            </div>
         </section>
